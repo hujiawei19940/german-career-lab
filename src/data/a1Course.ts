@@ -1,0 +1,212 @@
+import type { A1Lesson } from '../types/a1Course'
+
+export const a1Lessons: A1Lesson[] = [
+  {
+    id: 'a1-begruessungen', title: 'Begrüßungen und persönliche Vorstellung', subtitle: '打招呼与自我介绍', estimatedMinutes: 20, level: 'A1',
+    goals: {
+      understand: ['在正式和非正式场合选择合适的问候语。', '认识常用人称代词，并理解 du、ihr 与 Sie 的区别。'],
+      canDo: ['问候他人、询问姓名并介绍自己。', '用简单句说明来自哪里、住在哪里以及会说什么语言。'],
+    },
+    grammar: [
+      { heading: '问候语与正式程度', explanation: 'Guten Morgen（早上好）、Guten Tag（您好）和 Guten Abend（晚上好）适合较正式或初次见面的场合。Hallo 比较随意。告别时可说 Auf Wiedersehen（正式）或 Tschüss（非正式）。问候语里的 Guten 是形容词 gut 的词尾变化形式，作为固定表达整体记忆即可。' },
+      { heading: '人称代词', explanation: '人称代词告诉我们句子的主语是谁。du 用于熟悉的一个人；ihr 用于熟悉的多个人；Sie 用于正式称呼一个人或多人，Sie 要大写。sie 小写可表示“她”或“他们/她们”，要结合动词和上下文判断。', table: { headers: ['人称', '代词', '中文'], rows: [['第一人称单数','ich','我'],['第二人称单数（非正式）','du','你'],['第三人称单数','er / sie / es','他 / 她 / 它'],['第一人称复数','wir','我们'],['第二人称复数（非正式）','ihr','你们'],['正式称呼','Sie','您 / 你们']] } },
+      { heading: '用简单句介绍自己', explanation: '德语主句的变位动词通常位于第二位。介绍姓名、来源和居住地时，可使用 heiße、komme 和 wohne。动词要随主语改变词尾；本课先把常用的完整表达作为句型练习。', formula: 'Ich heiße … / Ich komme aus … / Ich wohne in … / Ich spreche …' },
+    ],
+    commonMistakes: [
+      { incorrect: 'Ich heißen Lin.', correct: 'Ich heiße Lin.', explanation: '主语 ich 对应动词词尾 -e；heißen 的词干是 heiß-。' },
+      { incorrect: 'Wie heißt du?（对初次见面的面试官）', correct: 'Wie heißen Sie?', explanation: '正式场合使用 Sie，并让动词采用 Sie 的形式 heißen。' },
+      { incorrect: 'Ich komme von China.', correct: 'Ich komme aus China.', explanation: '表示来自某个国家或城市时，通常使用 kommen aus。' },
+    ],
+    vocabulary: [
+      { id:'l1-guten-morgen', german:'Guten Morgen', chinese:'早上好', partOfSpeech:'phrase', exampleGerman:'Guten Morgen, Frau Wang!', exampleChinese:'早上好，王女士！' },
+      { id:'l1-guten-tag', german:'Guten Tag', chinese:'您好 / 日安', partOfSpeech:'phrase', exampleGerman:'Guten Tag. Mein Name ist Li.', exampleChinese:'您好，我叫李。' },
+      { id:'l1-hallo', german:'Hallo', chinese:'你好（非正式）', partOfSpeech:'phrase', exampleGerman:'Hallo, Anna! Wie geht es dir?', exampleChinese:'你好，安娜！你怎么样？' },
+      { id:'l1-name', german:'Name', article:'der', plural:'die Namen', chinese:'名字', partOfSpeech:'noun', exampleGerman:'Mein Name ist Chen.', exampleChinese:'我叫陈。' },
+      { id:'l1-land', german:'Land', article:'das', plural:'die Länder', chinese:'国家 / 乡村', partOfSpeech:'noun', exampleGerman:'China ist ein großes Land.', exampleChinese:'中国是一个大国。' },
+      { id:'l1-stadt', german:'Stadt', article:'die', plural:'die Städte', chinese:'城市', partOfSpeech:'noun', exampleGerman:'Ich wohne in einer kleinen Stadt.', exampleChinese:'我住在一座小城市里。' },
+      { id:'l1-wohnen', german:'wohnen', chinese:'居住', partOfSpeech:'verb', exampleGerman:'Wir wohnen jetzt in Berlin.', exampleChinese:'我们现在住在柏林。' },
+      { id:'l1-sprechen', german:'sprechen', chinese:'说（语言）', partOfSpeech:'verb', exampleGerman:'Sprechen Sie Englisch?', exampleChinese:'您说英语吗？' },
+    ],
+    examples: [
+      { id:'l1-ex1', german:'Guten Tag, ich heiße Mei Lin.', chinese:'您好，我叫林梅。', grammarNote:'Guten Tag 是正式问候语；ich heiße 用于介绍姓名。' },
+      { id:'l1-ex2', german:'Ich komme aus China und wohne in Hamburg.', chinese:'我来自中国，住在汉堡。', grammarNote:'两个主句由 und 连接；变位动词 komme 和 wohne 都随 ich 使用。' },
+      { id:'l1-ex3', german:'Sprechen Sie Deutsch?', chinese:'您说德语吗？', grammarNote:'是非问句中变位动词 sprechen 位于主语 Sie 前面。' },
+    ],
+    exercises: [
+      { id:'l1-q1', type:'multiple-choice', prompt:'选择适合初次见面的正式问候语：', choices:['Tschüss!','Guten Tag!','Hallo, du!'], correctIndex:1, choiceExplanations:['Tschüss 是非正式告别语。','正确。Guten Tag 可用于正式问候。','Hallo, du! 很随意，不适合正式初次见面。'], explanation:'正式场合可用 Guten Tag。Tschüss 是告别语，Hallo, du 语气随意。', answerGerman:'Guten Tag!' },
+      { id:'l1-q2', type:'fill-blank', prompt:'补全自我介绍：', beforeBlank:'Ich ', afterBlank:' aus China.', acceptedAnswers:['komme'], hint:'动词 kommen 与 ich 搭配。', explanation:'主语 ich 对应 kommen 的变位形式 komme。', answerGerman:'Ich komme aus China.' },
+      { id:'l1-q3', type:'sentence-order', prompt:'把词语排成一个正式的姓名提问：', tokens:[{id:'a',text:'heißen'},{id:'b',text:'Wie'},{id:'c',text:'Sie?'}], answerTokenIds:['b','a','c'], explanation:'W-问句以疑问词 Wie 开头，变位动词 heißen 在第二位，主语 Sie 随后。', answerGerman:'Wie heißen Sie?' },
+    ],
+  },
+  {
+    id: 'a1-sein-haben', title: 'Verben sein und haben', subtitle: '动词 sein 与 haben', estimatedMinutes: 22, level: 'A1',
+    goals: { understand:['掌握 sein 和 haben 在现在时中的常见变位。','理解年龄、状态和所属关系的基本表达。'], canDo:['用 sein 说明身份、状态和年龄。','用 haben 说明拥有、家庭成员及常见身体感受。'] },
+    grammar: [
+      { heading:'sein：是、处于某种状态', explanation:'sein 是重要的不规则动词，变位形式需要熟记。它常用于身份、职业、国籍、年龄和形容词状态。职业前通常不加不定冠词；说年龄时德语用 sein，而不是 haben。', formula:'主语 + sein 的变位 + 名词 / 形容词 / 年龄', table:{headers:['主语','sein','例句'],rows:[['ich','bin','Ich bin müde.'],['du','bist','Du bist hier.'],['er / sie / es','ist','Sie ist Ärztin.'],['wir','sind','Wir sind bereit.'],['ihr','seid','Ihr seid pünktlich.'],['sie / Sie','sind','Sie sind freundlich.']]} },
+      { heading:'haben：有、拥有', explanation:'haben 也是不规则动词。它可以表示拥有，也用于一些固定表达，如 Hunger haben（饿）、Zeit haben（有时间）。注意第三人称单数是 hat，第二人称单数是 hast。', formula:'主语 + haben 的变位 + 第四格宾语', table:{headers:['主语','haben','例句'],rows:[['ich','habe','Ich habe eine Schwester.'],['du','hast','Du hast Zeit.'],['er / sie / es','hat','Er hat einen Bruder.'],['wir','haben','Wir haben ein Auto.'],['ihr','habt','Ihr habt heute Unterricht.'],['sie / Sie','haben','Sie haben eine Frage.']]} },
+      { heading:'句子构成与缩写', explanation:'动词变位后放在主句第二位。名词性表语说明主语身份时通常不加冠词，例如 Ich bin Studentin.。否定时 nicht 常放在形容词或句子相关部分前；kein 用于否定名词。', formula:'Ich bin 28 Jahre alt. / Wir haben heute keine Zeit.' },
+    ],
+    commonMistakes:[
+      {incorrect:'Ich habe 28 Jahre.',correct:'Ich bin 28 Jahre alt.',explanation:'德语表达年龄用 sein；Jahre alt 一起表示“……岁”。'},
+      {incorrect:'Du habst eine Frage.',correct:'Du hast eine Frage.',explanation:'haben 是不规则动词，du 形式为 hast，不是规则的 habst。'},
+      {incorrect:'Er sind müde.',correct:'Er ist müde.',explanation:'er 对应 sein 的第三人称单数形式 ist。'},
+    ],
+    vocabulary:[
+      {id:'l2-muede',german:'müde',chinese:'疲倦的',partOfSpeech:'adjective',exampleGerman:'Nach der Arbeit bin ich müde.',exampleChinese:'下班后我很累。'},
+      {id:'l2-beruf',german:'Beruf',article:'der',plural:'die Berufe',chinese:'职业',partOfSpeech:'noun',exampleGerman:'Was ist Ihr Beruf?',exampleChinese:'您的职业是什么？'},
+      {id:'l2-familie',german:'Familie',article:'die',plural:'die Familien',chinese:'家庭',partOfSpeech:'noun',exampleGerman:'Meine Familie ist nicht groß.',exampleChinese:'我家人口不多。'},
+      {id:'l2-bruder',german:'Bruder',article:'der',plural:'die Brüder',chinese:'兄弟 / 哥哥 / 弟弟',partOfSpeech:'noun',exampleGerman:'Ich habe einen Bruder.',exampleChinese:'我有一个兄弟。'},
+      {id:'l2-schwester',german:'Schwester',article:'die',plural:'die Schwestern',chinese:'姐妹 / 姐姐 / 妹妹',partOfSpeech:'noun',exampleGerman:'Sie hat zwei Schwestern.',exampleChinese:'她有两个姐妹。'},
+      {id:'l2-zeit',german:'Zeit',article:'die',plural:'die Zeiten',chinese:'时间 / 时期',partOfSpeech:'noun',exampleGerman:'Haben Sie heute Zeit?',exampleChinese:'您今天有时间吗？'},
+      {id:'l2-hunger',german:'Hunger',article:'der',plural:'—',chinese:'饥饿',partOfSpeech:'noun',exampleGerman:'Nach dem Kurs habe ich Hunger.',exampleChinese:'下课后我饿了。'},
+      {id:'l2-frage',german:'Frage',article:'die',plural:'die Fragen',chinese:'问题',partOfSpeech:'noun',exampleGerman:'Haben Sie noch eine Frage?',exampleChinese:'您还有问题吗？'},
+    ],
+    examples:[
+      {id:'l2-ex1',german:'Ich bin 29 Jahre alt und komme aus Nanjing.',chinese:'我今年29岁，来自南京。',grammarNote:'年龄使用 bin … Jahre alt；com﻿me 的主语也是 ich。'},
+      {id:'l2-ex2',german:'Meine Eltern sind heute zu Hause.',chinese:'我父母今天在家。',grammarNote:'复数主语 Eltern 对应 sein 的复数形式 sind。'},
+      {id:'l2-ex3',german:'Hast du morgen Zeit?',chinese:'你明天有时间吗？',grammarNote:'是非问句动词 hast 放在主语 du 前；haben 的 du 形式是不规则的 hast。'},
+    ],
+    exercises:[
+      {id:'l2-q1',type:'multiple-choice',prompt:'选择正确的句子：',choices:['Ich bin 25 Jahre alt.','Ich habe 25 Jahre alt.','Ich bist 25 Jahre alt.'],correctIndex:0,choiceExplanations:['正确。年龄使用 sein，ich 对应 bin。','德语年龄不用 haben。','bist 与 du 搭配，ich 应使用 bin。'],explanation:'年龄表达用 sein + 数字 + Jahre alt。',answerGerman:'Ich bin 25 Jahre alt.'},
+      {id:'l2-q2',type:'fill-blank',prompt:'填入 haben 的正确形式：',beforeBlank:'Wir ',afterBlank:' heute keine Zeit.',acceptedAnswers:['haben'],hint:'主语 wir 使用 haben 的原形变位。',explanation:'haben 对应 wir 的形式是 haben。',answerGerman:'Wir haben heute keine Zeit.'},
+      {id:'l2-q3',type:'sentence-order',prompt:'排成一个陈述句：',tokens:[{id:'a',text:'eine Schwester.'},{id:'b',text:'habe'},{id:'c',text:'Ich'}],answerTokenIds:['c','b','a'],explanation:'主句中变位动词 habe 位于第二位；名词短语 eine Schwester 作宾语。',answerGerman:'Ich habe eine Schwester.'},
+    ],
+  },
+  {
+    id:'a1-satzstruktur', title:'Deutsche Satzstruktur', subtitle:'德语句子结构与提问', estimatedMinutes:24, level:'A1',
+    goals:{understand:['理解主句中变位动词通常位于第二个句子成分。','区分陈述句、是非问句和 W-问句的语序。'],canDo:['用时间或地点开头组织简单句。','询问姓名、地点、时间和原因，并听懂常见回答。']},
+    grammar:[
+      {heading:'陈述句：变位动词在第二位',explanation:'“第二位”指第二个句子成分，不一定是第二个单词。主语可以在动词前，也可以把时间、地点等成分放句首；无论哪种情况，变位动词仍紧跟在句首成分之后。',formula:'主语 + 变位动词 + 其他信息。 / 时间 + 变位动词 + 主语 + 其他信息。',table:{headers:['句首成分','动词（第2位）','主语','其余部分'],rows:[['Ich','lerne','Deutsch','am Abend.'],['Heute','lerne','ich','Deutsch.'],['In Berlin','arbeitet','mein Bruder','bei einer Firma.']]}},
+      {heading:'是非问句：动词在第一位',explanation:'可以用 Ja 或 Nein 回答的问题，通常把变位动词放在主语前。情态动词和 sein、haben 也遵守这个语序。',formula:'变位动词 + 主语 + 其他信息？',table:{headers:['问句','肯定回答'],rows:[['Kommst du aus China?','Ja, ich komme aus China.'],['Haben Sie heute Zeit?','Ja, ich habe Zeit.'],['Ist der Kurs interessant?','Ja, der Kurs ist interessant.']]}},
+      {heading:'W-问句：疑问词 + 动词',explanation:'W-问句先放疑问词，第二位放变位动词，再放主语。常见疑问词：wer（谁）、wie（怎样/如何）、wo（在哪里）、woher（来自哪里）、was（什么）、wann（什么时候）、warum（为什么）。',formula:'疑问词 + 变位动词 + 主语 + 其他信息？',note:'询问地点用 wo；询问来源用 woher。不要把疑问词误当成句子主语。'},
+    ],
+    commonMistakes:[
+      {incorrect:'Heute ich lerne Deutsch.',correct:'Heute lerne ich Deutsch.',explanation:'Heute 占据句首位置后，变位动词要紧接着出现；主语移到动词后。'},
+      {incorrect:'Wo du wohnst?',correct:'Wo wohnst du?',explanation:'直接 W-问句中变位动词放在疑问词之后、主语之前。'},
+      {incorrect:'Du kommst aus Berlin?',correct:'Kommst du aus Berlin?',explanation:'标准是非问句把变位动词放句首。口语升调可出现陈述语序，但初学时先掌握标准问句。'},
+    ],
+    vocabulary:[
+      {id:'l3-heute',german:'heute',chinese:'今天',partOfSpeech:'phrase',exampleGerman:'Heute lerne ich neue Wörter.',exampleChinese:'今天我学习新单词。'},
+      {id:'l3-wo',german:'wo',chinese:'在哪里',partOfSpeech:'phrase',exampleGerman:'Wo ist der Bahnhof?',exampleChinese:'火车站在哪里？'},
+      {id:'l3-woher',german:'woher',chinese:'从哪里来',partOfSpeech:'phrase',exampleGerman:'Woher kommen Sie?',exampleChinese:'您从哪里来？'},
+      {id:'l3-wann',german:'wann',chinese:'什么时候',partOfSpeech:'phrase',exampleGerman:'Wann beginnt der Film?',exampleChinese:'电影什么时候开始？'},
+      {id:'l3-warum',german:'warum',chinese:'为什么',partOfSpeech:'phrase',exampleGerman:'Warum lernst du Deutsch?',exampleChinese:'你为什么学德语？'},
+      {id:'l3-deutschkurs',german:'Deutschkurs',article:'der',plural:'die Deutschkurse',chinese:'德语课 / 德语课程',partOfSpeech:'noun',exampleGerman:'Der Deutschkurs beginnt um neun Uhr.',exampleChinese:'德语课九点开始。'},
+      {id:'l3-bahnhof',german:'Bahnhof',article:'der',plural:'die Bahnhöfe',chinese:'火车站',partOfSpeech:'noun',exampleGerman:'Der Bahnhof ist im Zentrum.',exampleChinese:'火车站在市中心。'},
+      {id:'l3-arbeiten',german:'arbeiten',chinese:'工作',partOfSpeech:'verb',exampleGerman:'Wo arbeiten Sie?',exampleChinese:'您在哪里工作？'},
+    ],
+    examples:[
+      {id:'l3-ex1',german:'Heute arbeitet meine Schwester in München.',chinese:'今天我姐姐在慕尼黑工作。',grammarNote:'Heute 是句首的时间成分，arbeiten 的变位形式 arbeitet 紧接着放在第二位。'},
+      {id:'l3-ex2',german:'Lernen Sie am Abend Deutsch?',chinese:'您晚上学德语吗？',grammarNote:'是非问句以变位动词 Lernen 开头，主语 Sie 紧随其后。'},
+      {id:'l3-ex3',german:'Wann fährt der Bus zum Flughafen?',chinese:'公交车什么时候开往机场？',grammarNote:'疑问词 Wann 在句首，变位动词 fährt 位于第二位。'},
+    ],
+    exercises:[
+      {id:'l3-q1',type:'multiple-choice',prompt:'选择符合“动词第二位”规则的句子：',choices:['Heute ich lerne Deutsch.','Heute lerne ich Deutsch.','Heute Deutsch lerne ich.'],correctIndex:1,choiceExplanations:['动词不能排在句首成分 Heute 和主语 ich 之后。','正确。Heute 是第一成分，lerne 是第二成分。','变位动词没有放在第二成分位置。'],explanation:'句首可以是 Heute，但变位动词必须紧跟在这个句子成分之后。',answerGerman:'Heute lerne ich Deutsch.'},
+      {id:'l3-q2',type:'fill-blank',prompt:'补全 W-问句：',beforeBlank:'Wo ',afterBlank:' du?',acceptedAnswers:['wohnst'],hint:'主语是 du，动词 wohnen。',explanation:'W-问句的语序是疑问词 + 变位动词 + 主语；wohnen 的 du 形式为 wohnst。',answerGerman:'Wo wohnst du?'},
+      {id:'l3-q3',type:'sentence-order',prompt:'排成一个是非问句：',tokens:[{id:'a',text:'du'},{id:'b',text:'Arbeitest'},{id:'c',text:'heute?' }],answerTokenIds:['b','a','c'],explanation:'是非问句把变位动词 Arbeitest 放句首，主语 du 随后。',answerGerman:'Arbeitest du heute?'},
+    ],
+  },
+  {
+    id:'a1-artikel-nomen', title:'Artikel und Substantive', subtitle:'冠词与名词', estimatedMinutes:25, level:'A1',
+    goals:{understand:['认识名词的语法性别及定冠词 der、die、das。','理解 ein/eine 在单数主格中的形式，以及名词首字母大写规则。'],canDo:['使用冠词介绍常见物品和人物。','识别常见复数形式，并使用简单的复数名词。']},
+    grammar:[
+      {heading:'名词的性与定冠词',explanation:'德语名词有阳性、阴性和中性语法性别。每个名词学习时应把冠词一起记下：der Tisch（桌子）、die Lampe（灯）、das Buch（书）。语法性别不一定等同于真实人物的性别，不能只靠词义猜测。',table:{headers:['语法性别','定冠词','例子'],rows:[['阳性','der','der Tisch'],['阴性','die','die Lampe'],['中性','das','das Buch'],['复数（所有性别）','die','die Bücher']]}},
+      {heading:'不定冠词 ein / eine',explanation:'当第一次提到一个不特定的单数名词时，阳性和中性使用 ein，阴性使用 eine。复数没有对应的普通不定冠词，通常直接使用复数名词。',formula:'阳性：ein Tisch · 阴性：eine Lampe · 中性：ein Buch',note:'ein/eine 是主格示例。第六课将学习阳性宾语的 ein 如何变成 einen。'},
+      {heading:'名词大写与复数入门',explanation:'所有德语名词都以大写字母开头，包括句子中间的名词。复数没有单一规则，常见形式包括加 -e、-en、-er、-s 或不加词尾，有时还会出现变音符号。建议连同复数一起记忆。',table:{headers:['单数','复数','变化'],rows:[['der Tisch','die Tische','加 -e'],['die Lampe','die Lampen','加 -n'],['das Buch','die Bücher','-er 并变音'],['das Fenster','die Fenster','形式不变']]}},
+    ],
+    commonMistakes:[
+      {incorrect:'Das buch ist neu.',correct:'Das Buch ist neu.',explanation:'名词 Buch 即使不在句首也必须大写。'},
+      {incorrect:'ein Lampe',correct:'eine Lampe',explanation:'Lampe 是阴性名词，使用不定冠词 eine。'},
+      {incorrect:'die Bucher',correct:'die Bücher',explanation:'Buch 的复数为 Bücher，u 需要变音，复数冠词统一使用 die。'},
+    ],
+    vocabulary:[
+      {id:'l4-tisch',german:'Tisch',article:'der',plural:'die Tische',chinese:'桌子',partOfSpeech:'noun',exampleGerman:'Der Tisch steht im Wohnzimmer.',exampleChinese:'桌子在客厅里。'},
+      {id:'l4-lampe',german:'Lampe',article:'die',plural:'die Lampen',chinese:'灯',partOfSpeech:'noun',exampleGerman:'Die Lampe ist neben dem Bett.',exampleChinese:'灯在床边。'},
+      {id:'l4-buch',german:'Buch',article:'das',plural:'die Bücher',chinese:'书',partOfSpeech:'noun',exampleGerman:'Das Buch ist sehr interessant.',exampleChinese:'这本书很有趣。'},
+      {id:'l4-apfel',german:'Apfel',article:'der',plural:'die Äpfel',chinese:'苹果',partOfSpeech:'noun',exampleGerman:'Der Apfel ist rot.',exampleChinese:'这个苹果是红色的。'},
+      {id:'l4-tasche',german:'Tasche',article:'die',plural:'die Taschen',chinese:'包 / 袋子',partOfSpeech:'noun',exampleGerman:'Die Tasche ist nicht schwer.',exampleChinese:'这个包不重。'},
+      {id:'l4-kind',german:'Kind',article:'das',plural:'die Kinder',chinese:'孩子',partOfSpeech:'noun',exampleGerman:'Das Kind spielt im Garten.',exampleChinese:'孩子在花园里玩。'},
+      {id:'l4-stuhl',german:'Stuhl',article:'der',plural:'die Stühle',chinese:'椅子',partOfSpeech:'noun',exampleGerman:'Der Stuhl ist frei.',exampleChinese:'这把椅子空着。'},
+      {id:'l4-wohnung',german:'Wohnung',article:'die',plural:'die Wohnungen',chinese:'公寓 / 住宅',partOfSpeech:'noun',exampleGerman:'Die Wohnung hat drei Zimmer.',exampleChinese:'这套公寓有三个房间。'},
+    ],
+    examples:[
+      {id:'l4-ex1',german:'Das ist eine Lampe und das ist ein Tisch.',chinese:'这是一盏灯，那是一张桌子。',grammarNote:'Lampe 是阴性，所以用 eine；Tisch 是阳性，在这里用 ein 的主格形式。'},
+      {id:'l4-ex2',german:'Die Bücher liegen auf dem Tisch.',chinese:'这些书放在桌子上。',grammarNote:'Bücher 是名词复数，句首仍要大写；复数定冠词是 die。'},
+      {id:'l4-ex3',german:'Im Zimmer stehen zwei Stühle.',chinese:'房间里有两把椅子。',grammarNote:'数量词 zwei 后使用复数 Stühle；stehen 表示物体处于竖立状态。'},
+    ],
+    exercises:[
+      {id:'l4-q1',type:'multiple-choice',prompt:'选择正确的冠词：___ Lampe ist neu.',choices:['Der','Die','Das'],correctIndex:1,choiceExplanations:['der 用于阳性名词；Lampe 是阴性。','正确。Lampe 是阴性名词，定冠词为 die。','das 用于中性名词。'],explanation:'Lampe 是阴性名词，应该说 Die Lampe ist neu。',answerGerman:'Die Lampe ist neu.'},
+      {id:'l4-q2',type:'fill-blank',prompt:'填入阴性名词前的不定冠词：',beforeBlank:'Das ist ',afterBlank:' Tasche.',acceptedAnswers:['eine'],hint:'Tasche 是阴性名词。',explanation:'阴性单数主格的不定冠词是 eine。',answerGerman:'Das ist eine Tasche.'},
+      {id:'l4-q3',type:'sentence-order',prompt:'排成一个名词和动词都正确的句子：',tokens:[{id:'a',text:'interessant.'},{id:'b',text:'Buch'},{id:'c',text:'Das'},{id:'d',text:'ist'}],answerTokenIds:['c','b','d','a'],explanation:'Buch 是名词，要大写；陈述句的变位动词 ist 位于第二个句子成分。',answerGerman:'Das Buch ist interessant.'},
+    ],
+  },
+  {
+    id:'a1-praesens-regelmaessig', title:'Präsens und regelmäßige Verben', subtitle:'现在时与规则动词变位', estimatedMinutes:25, level:'A1',
+    goals:{understand:['掌握规则动词现在时的词干和人称词尾。','理解动词词干以 -d 或 -t 结尾时增加连接元音 e 的读音规则。'],canDo:['用规则动词谈论日常活动、工作和学习。','根据主语正确写出常见动词的现在时形式。']},
+    grammar:[
+      {heading:'规则动词的构成',explanation:'大多数规则动词去掉不定式词尾 -en 得到词干，再加上与主语对应的词尾。以 lernen 为例，词干是 lern-。现在时可表达现在发生的事、习惯和近期安排。',formula:'动词不定式 - en = 词干；词干 + 人称词尾 = 变位动词',table:{headers:['主语','词尾','lernen（学习）'],rows:[['ich','-e','lerne'],['du','-st','lernst'],['er / sie / es','-t','lernt'],['wir','-en','lernen'],['ihr','-t','lernt'],['sie / Sie','-en','lernen']]}},
+      {heading:'动词词干以 -d / -t 结尾',explanation:'如果动词词干以 -d 或 -t 结尾，在 du、er/sie/es 和 ihr 形式中，通常在词干与词尾之间加 -e-，这样更容易发音。例如 arbeiten 的词干 arbeit-：du arbeitest，er arbeitet，ihr arbeitet。',table:{headers:['主语','arbeiten（工作）'],rows:[['ich','arbeite'],['du','arbeitest'],['er / sie / es','arbeitet'],['wir','arbeiten'],['ihr','arbeitet'],['sie / Sie','arbeiten']]},note:'sein、haben、sprechen 等不是规则动词；它们的变位要单独记忆，不要套用本表。'},
+      {heading:'主句中的动词位置',explanation:'动词变位后仍遵守主句动词第二位的规则。若时间状语放句首，主语移到变位动词后面。否定 nicht 通常放在要否定的动词、形容词或句子信息之前；这里先练习简单的肯定句。',formula:'Ich koche heute. / Heute koche ich.'},
+    ],
+    commonMistakes:[
+      {incorrect:'Du lernen Deutsch.',correct:'Du lernst Deutsch.',explanation:'du 对应词尾 -st；lernen 的词干 lern- 加 -st 后为 lernst。'},
+      {incorrect:'Er arbeit-t im Büro.',correct:'Er arbeitet im Büro.',explanation:'arbeiten 词干以 -t 结尾，第三人称单数要加连接元音 e，再加 -t。'},
+      {incorrect:'Heute ich koche zu Hause.',correct:'Heute koche ich zu Hause.',explanation:'时间状语在句首时，变位动词仍然在第二位。'},
+    ],
+    vocabulary:[
+      {id:'l5-lernen',german:'lernen',chinese:'学习',partOfSpeech:'verb',exampleGerman:'Wir lernen jeden Tag Deutsch.',exampleChinese:'我们每天学德语。'},
+      {id:'l5-wohnen',german:'wohnen',chinese:'居住',partOfSpeech:'verb',exampleGerman:'Meine Freunde wohnen in Köln.',exampleChinese:'我的朋友住在科隆。'},
+      {id:'l5-machen',german:'machen',chinese:'做 / 制作',partOfSpeech:'verb',exampleGerman:'Was machst du am Wochenende?',exampleChinese:'你周末做什么？'},
+      {id:'l5-spielen',german:'spielen',chinese:'玩 / 演奏',partOfSpeech:'verb',exampleGerman:'Die Kinder spielen im Park.',exampleChinese:'孩子们在公园里玩。'},
+      {id:'l5-fragen',german:'fragen',chinese:'询问',partOfSpeech:'verb',exampleGerman:'Ich frage die Lehrerin.',exampleChinese:'我问老师。'},
+      {id:'l5-hoeren',german:'hören',chinese:'听',partOfSpeech:'verb',exampleGerman:'Hörst du gern Musik?',exampleChinese:'你喜欢听音乐吗？'},
+      {id:'l5-arbeiten',german:'arbeiten',chinese:'工作',partOfSpeech:'verb',exampleGerman:'Er arbeitet in einem Hotel.',exampleChinese:'他在一家酒店工作。'},
+      {id:'l5-kochen',german:'kochen',chinese:'做饭',partOfSpeech:'verb',exampleGerman:'Heute koche ich eine Suppe.',exampleChinese:'今天我做一份汤。'},
+    ],
+    examples:[
+      {id:'l5-ex1',german:'Du lernst am Morgen und ich arbeite am Nachmittag.',chinese:'你早上学习，我下午工作。',grammarNote:'lernen 的 du 形式加 -st；arbeiten 的 ich 形式加 -e。'},
+      {id:'l5-ex2',german:'Am Samstag spielt mein Bruder Fußball.',chinese:'星期六我弟弟踢足球。',grammarNote:'时间成分 Am Samstag 在句首，变位动词 spielt 位于第二位；Bruder 是第三人称单数主语。'},
+      {id:'l5-ex3',german:'Arbeitet ihr heute im Büro?',chinese:'你们今天在办公室工作吗？',grammarNote:'arbeiten 词干以 -t 结尾，ihr 形式加连接元音 e：arbeitet。是非问句动词放句首。'},
+    ],
+    exercises:[
+      {id:'l5-q1',type:'multiple-choice',prompt:'选择与 du 搭配正确的形式：',choices:['du lernt','du lernst','du lernen'],correctIndex:1,choiceExplanations:['-t 通常用于 er/sie/es 和 ihr。','正确。du 对应词尾 -st。','lernen 是不定式，也与 wir/sie/Sie 搭配。'],explanation:'规则动词 lernen 的词干 lern- 加 du 词尾 -st，得到 lernst。',answerGerman:'Du lernst Deutsch.'},
+      {id:'l5-q2',type:'fill-blank',prompt:'填入 arbeiten 与 wir 搭配的形式：',beforeBlank:'Wir ',afterBlank:' heute im Büro.',acceptedAnswers:['arbeiten'],hint:'wir 的规则动词词尾是 -en。',explanation:'arbeiten 去掉 -en 后词干为 arbeit-；wir 形式加 -en，拼写与不定式相同。',answerGerman:'Wir arbeiten heute im Büro.'},
+      {id:'l5-q3',type:'sentence-order',prompt:'排成一个时间在句首的陈述句：',tokens:[{id:'a',text:'ich'},{id:'b',text:'Am Abend'},{id:'c',text:'koche'},{id:'d',text:'eine Suppe.'}],answerTokenIds:['b','c','a','d'],explanation:'Am Abend 是第一句子成分，变位动词 koche 放第二位，主语 ich 随后。',answerGerman:'Am Abend koche ich eine Suppe.'},
+    ],
+  },
+  {
+    id:'a1-akkusativ', title:'Akkusativ', subtitle:'第四格与直接宾语', estimatedMinutes:27, level:'A1',
+    goals:{understand:['理解直接宾语回答“谁/什么”的作用，并认识常见第四格动词。','掌握定冠词和不定冠词在第四格中的变化。'],canDo:['用 haben、brauchen、kaufen、suchen 等动词描述日常需要。','在阳性单数直接宾语前正确使用 den / einen。']},
+    grammar:[
+      {heading:'什么是第四格宾语？',explanation:'第四格（Akkusativ）常标记动作直接作用到的人或物。可以用“谁/什么？”来找宾语：Ich kaufe was? einen Apfel. 常见要求第四格的动词包括 haben、brauchen、kaufen、suchen、sehen 和 nehmen。动词 helfen 通常要求第三格，不要与第四格混淆。',formula:'主语 + 变位动词 + 第四格宾语。'},
+      {heading:'定冠词在第四格的变化',explanation:'单数阳性是本课最重要的变化：der 变为 den。阴性 die、中性 das 和复数 die 在第四格形式与主格相同。',table:{headers:['性 / 数','主格','第四格','例子'],rows:[['阳性','der','den','Ich sehe den Mann.'],['阴性','die','die','Ich kaufe die Tasche.'],['中性','das','das','Ich lese das Buch.'],['复数','die','die','Ich höre die Kinder.']]}},
+      {heading:'不定冠词在第四格的变化',explanation:'不定冠词也只有阳性单数发生可见变化：ein 变为 einen。阴性 eine、中性 ein 保持不变。kein 和物主冠词（如 mein）也采用相似词尾：阳性第四格加 -en，例如 keinen / meinen.',table:{headers:['性','主格','第四格','例子'],rows:[['阳性','ein','einen','Ich brauche einen Stift.'],['阴性','eine','eine','Ich suche eine Wohnung.'],['中性','ein','ein','Ich habe ein Ticket.']]}},
+      {heading:'判断冠词的步骤',explanation:'先找句子的动词，再判断动作直接作用到什么人或物。确定名词的性和数后，选择相应第四格冠词。不要因为名词在动词后就机械地全部改成 den；只有阳性单数冠词发生这种变化。',formula:'Ich sehe + wen? den Mann. / Ich kaufe + was? eine Tasche.',note:'地点介词也可能支配第四格或第三格；本课先只练习由动词支配的直接宾语。'},
+    ],
+    commonMistakes:[
+      {incorrect:'Ich kaufe der Apfel.',correct:'Ich kaufe den Apfel.',explanation:'kaufen 的直接宾语用第四格；阳性定冠词 der 变成 den。'},
+      {incorrect:'Ich brauche ein Stift.',correct:'Ich brauche einen Stift.',explanation:'Stift 是阳性单数，第四格不定冠词 ein 变为 einen。'},
+      {incorrect:'Ich helfe den Mann.',correct:'Ich helfe dem Mann.',explanation:'helfen 通常支配第三格，所以 Mann 前用 dem；这是需要单独记住的常见动词。'},
+    ],
+    vocabulary:[
+      {id:'l6-kaufen',german:'kaufen',chinese:'购买',partOfSpeech:'verb',exampleGerman:'Wir kaufen heute frisches Brot.',exampleChinese:'我们今天买新鲜面包。'},
+      {id:'l6-brauchen',german:'brauchen',chinese:'需要',partOfSpeech:'verb',exampleGerman:'Ich brauche einen neuen Stift.',exampleChinese:'我需要一支新笔。'},
+      {id:'l6-suchen',german:'suchen',chinese:'寻找',partOfSpeech:'verb',exampleGerman:'Sie sucht eine größere Wohnung.',exampleChinese:'她在找一套更大的公寓。'},
+      {id:'l6-nehmen',german:'nehmen',chinese:'拿 / 选择',partOfSpeech:'verb',exampleGerman:'Ich nehme einen Kaffee, bitte.',exampleChinese:'请给我一杯咖啡。'},
+      {id:'l6-apfel',german:'Apfel',article:'der',plural:'die Äpfel',chinese:'苹果',partOfSpeech:'noun',exampleGerman:'Er isst einen Apfel.',exampleChinese:'他吃一个苹果。'},
+      {id:'l6-stift',german:'Stift',article:'der',plural:'die Stifte',chinese:'笔',partOfSpeech:'noun',exampleGerman:'Hast du einen Stift für mich?',exampleChinese:'你有一支笔可以借我吗？'},
+      {id:'l6-wohnung',german:'Wohnung',article:'die',plural:'die Wohnungen',chinese:'公寓 / 住宅',partOfSpeech:'noun',exampleGerman:'Wir suchen eine Wohnung mit Balkon.',exampleChinese:'我们在找一套带阳台的公寓。'},
+      {id:'l6-ticket',german:'Ticket',article:'das',plural:'die Tickets',chinese:'票 / 车票',partOfSpeech:'noun',exampleGerman:'Ich kaufe ein Ticket am Automaten.',exampleChinese:'我在自动售票机买一张票。'},
+    ],
+    examples:[
+      {id:'l6-ex1',german:'Ich suche den Schlüssel und eine Tasche.',chinese:'我在找钥匙和一个包。',grammarNote:'Schlüssel 是阳性单数，第四格定冠词由 der 变为 den；Tasche 是阴性，eine 不变。'},
+      {id:'l6-ex2',german:'Sie braucht einen Termin beim Arzt.',chinese:'她需要预约医生。',grammarNote:'Termin 是阳性单数直接宾语，ein 在第四格变为 einen。'},
+      {id:'l6-ex3',german:'Wir nehmen das Buch und die Hefte mit.',chinese:'我们把这本书和这些练习本带上。',grammarNote:'Buch 为中性，Hefte 为复数；das 和 die 在第四格形式不变。mitnehmen 是可分动词，前缀 mit 位于句末。'},
+    ],
+    exercises:[
+      {id:'l6-q1',type:'multiple-choice',prompt:'选择正确的句子：',choices:['Ich brauche ein neuen Stift.','Ich brauche einen neuen Stift.','Ich brauche der neuen Stift.'],correctIndex:1,choiceExplanations:['阳性第四格的不定冠词要带 -en；形容词词尾也不应写成这里的形式。','正确。Stift 是阳性单数，第四格用 einen；形容词词尾为 -en。','定冠词第四格应为 den；且形容词词尾形式不匹配。'],explanation:'brauchen 支配第四格。阳性名词 Stift 前的不定冠词 ein 变为 einen。',answerGerman:'Ich brauche einen neuen Stift.'},
+      {id:'l6-q2',type:'fill-blank',prompt:'填入阳性名词 Apfel 的第四格不定冠词：',beforeBlank:'Ich esse ',afterBlank:' Apfel.',acceptedAnswers:['einen'],hint:'Apfel 是阳性名词，essen 的宾语用第四格。',explanation:'阳性单数不定冠词 ein 在第四格变为 einen。',answerGerman:'Ich esse einen Apfel.'},
+      {id:'l6-q3',type:'sentence-order',prompt:'排成一个使用第四格宾语的句子：',tokens:[{id:'a',text:'einen Termin.'},{id:'b',text:'Ich'},{id:'c',text:'brauche'}],answerTokenIds:['b','c','a'],explanation:'brauchen 的直接宾语用第四格；Termin 是阳性，因此 ein 变成 einen。',answerGerman:'Ich brauche einen Termin.'},
+    ],
+  },
+]

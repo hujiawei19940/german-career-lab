@@ -1,0 +1,41 @@
+import { useEffect, useMemo, useState } from 'react'
+import { grammarTopics } from '../data/grammarTopics'
+import type { GrammarLevel, GrammarTopic } from '../types/grammar'
+import { GermanSpeechButton } from '../components/GermanSpeechButton'
+import { CourseExerciseCard } from '../components/CourseExerciseCard'
+import { Icon } from '../components/Icon'
+
+const levels: (GrammarLevel | 'Alle')[] = ['Alle','A1','A2','B1','B2']
+const progressKey = 'german-career-lab-grammar-completed-topics'
+function loadProgress() { try { const parsed: unknown = JSON.parse(localStorage.getItem(progressKey) ?? '[]'); return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string' && grammarTopics.some(topic => topic.id === id)) : [] } catch { return [] } }
+export function GrammarCenter() {
+ const [level,setLevel] = useState<GrammarLevel|'Alle'>('Alle')
+ const [query,setQuery] = useState('')
+ const [selectedId,setSelectedId] = useState<string|null>(null)
+ const [completed,setCompleted] = useState<string[]>(loadProgress)
+ const [checked,setChecked] = useState<Record<string,string[]>>({})
+ useEffect(()=>{try{localStorage.setItem(progressKey,JSON.stringify(completed))}catch{/* Browser storage may be disabled. */}},[completed])
+ const filtered = useMemo(()=>grammarTopics.filter(topic=>(level==='Alle'||topic.level===level)&&(!query.trim()||`${topic.title} ${topic.titleZh} ${topic.category} ${topic.objective}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))),[level,query])
+ const topic = selectedId ? grammarTopics.find(item=>item.id===selectedId) : undefined
+ const currentIndex = topic ? filtered.findIndex(item=>item.id===topic.id) : -1
+ const select = (item:GrammarTopic)=>{setSelectedId(item.id);window.scrollTo({top:0,behavior:'smooth'})}
+ const onChecked=(topicId:string,id:string,didCheck:boolean)=>{const ids=checked[topicId]??[];const nextIds=didCheck?[...new Set([...ids,id])]:ids.filter(value=>value!==id);setChecked(current=>({...current,[topicId]:didCheck?[...new Set([...(current[topicId]??[]),id])]:(current[topicId]??[]).filter(value=>value!==id)}));const checkedTopic=grammarTopics.find(item=>item.id===topicId);if(didCheck&&checkedTopic?.exercises.every(ex=>nextIds.includes(ex.id)))setCompleted(current=>current.includes(topicId)?current:[...current,topicId])}
+ const completedCount=completed.length
+ return <div className="grammar-center">
+  <div className="grammar-intro"><div><span className="section-kicker">UNABHÄNGIG LERNEN · A1 BIS B2</span><h1>Grammatik <span>语法中心</span></h1><p>按主题查找规则、阅读双语讲解，并用短练习巩固。无需跟随课程顺序。</p></div><div className="grammar-progress"><strong>{completedCount}<small> / {grammarTopics.length}</small></strong><span>已完成主题</span><i><b style={{width:`${completedCount/grammarTopics.length*100}%`}}/></i></div></div>
+  {topic ? <>
+   <button className="grammar-back" onClick={()=>setSelectedId(null)}><Icon name="chevron" size={14}/> 返回语法主题</button>
+   <div className="grammar-detail-head panel"><div><span className="grammar-level-tag">{topic.level} · {topic.category}</span><h2>{topic.title}</h2><h3>{topic.titleZh}</h3><p>{topic.objective}</p></div>{completed.includes(topic.id)&&<span className="grammar-done-badge"><Icon name="check" size={14}/> 已完成</span>}</div>
+   <section className="panel grammar-teaching"><div className="grammar-section-title"><span className="section-kicker">DIE REGEL · 规则</span><code>{topic.formula}</code></div><div className="grammar-explanation-grid"><article><h3>Erklärung auf Deutsch</h3><p>{topic.explanationDe}</p></article><article><h3>中文讲解</h3><p>{topic.explanationZh}</p></article></div></section>
+   {topic.tables?.map(table=><section className="panel grammar-teaching" key={table.title}><div className="grammar-section-title"><div><span className="section-kicker">FORMEN · 形式</span><h3>{table.title}</h3></div></div><div className="grammar-table-wrap"><table className="grammar-table"><thead><tr>{table.headers.map(header=><th key={header}>{header}</th>)}</tr></thead><tbody>{table.rows.map((row,index)=><tr key={index}>{row.map((cell,column)=><td key={`${index}-${column}`}>{cell}</td>)}</tr>)}</tbody></table></div></section>)}
+   <section className="panel grammar-teaching"><div className="grammar-section-title"><div><span className="section-kicker">BEISPIELE · 例句</span><h3>从规则到真实表达</h3></div><span className="section-count">{topic.examples.length} 句</span></div><div className="grammar-examples">{topic.examples.map((example,index)=><article key={example.id}><span>{String(index+1).padStart(2,'0')}</span><div><strong>{example.german}</strong><p>{example.chinese}</p></div><GermanSpeechButton sentenceId={example.id} text={example.german}/></article>)}</div></section>
+   <section className="panel grammar-teaching"><div className="grammar-section-title"><div><span className="section-kicker">ACHTUNG · 常见错误</span><h3>检查这些易错点</h3></div></div>{topic.mistakes.map((mistake,index)=><article className="grammar-mistake" key={index}><div><del>{mistake.incorrect}</del><span>→</span><strong>{mistake.correct}</strong><GermanSpeechButton sentenceId={`${topic.id}-mistake-${index}`} text={mistake.correct}/></div><p>{mistake.explanation}</p></article>)}<div className="grammar-practical"><span className="section-kicker">IM ALLTAG · 实际使用</span>{topic.practical.map((item,index)=><article key={index}><b>{item.context}</b><strong>{item.german}</strong><p>{item.chinese}</p><GermanSpeechButton sentenceId={`${topic.id}-practical-${index}`} text={item.german}/></article>)}</div></section>
+   <section className="panel grammar-teaching grammar-practice"><div className="grammar-section-title"><div><span className="section-kicker">ÜBEN · 练一练</span><h3>完成 3 道练习，掌握本主题</h3></div><span className="section-count">{(checked[topic.id]??[]).filter(id=>topic.exercises.some(ex=>ex.id===id)).length} / {topic.exercises.length} 已检查</span></div><p className="grammar-exercise-hint">每道练习都可检查答案或查看解析。全部处理后，本主题会自动计入学习进度。</p><div className="exercise-list">{topic.exercises.map((exercise,index)=><CourseExerciseCard key={exercise.id} exercise={exercise} number={index+1} onChecked={(id,didCheck)=>onChecked(topic.id,id,didCheck)}/>)}</div></section>
+   <div className="grammar-pagination"><button disabled={currentIndex<=0} onClick={()=>select(filtered[currentIndex-1])}>← 上一个主题</button><button onClick={()=>setSelectedId(null)}>主题目录</button><button disabled={currentIndex<0||currentIndex>=filtered.length-1} onClick={()=>select(filtered[currentIndex+1])}>下一个主题 →</button></div>
+  </> : <>
+   <section className="panel grammar-filters"><label className="grammar-search"><Icon name="search" size={17}/><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="搜索德语或中文语法主题…" aria-label="搜索德语或中文语法主题"/><kbd>⌕</kbd></label><div className="grammar-level-filters" role="group" aria-label="按 CEFR 等级筛选">{levels.map(item=><button key={item} className={level===item?'selected':''} onClick={()=>setLevel(item)}>{item==='Alle'?'全部':item}</button>)}</div></section>
+   <div className="grammar-results-line"><span>找到 <strong>{filtered.length}</strong> 个主题</span><span>{completedCount} / {grammarTopics.length} 已完成</span></div>
+   {filtered.length===0 ? <div className="panel grammar-empty"><span>⌕</span><h2>没有找到语法主题</h2><p>试试其他德语或中文关键词，或清除等级筛选。</p><button onClick={()=>{setQuery('');setLevel('Alle')}}>清除筛选</button></div> : levels.filter((item):item is GrammarLevel=>item!=='Alle'&&(level==='Alle'||item===level)).map(item=>{const group=filtered.filter(t=>t.level===item);return group.length>0&&<section className="grammar-level-section" key={item}><div className="grammar-list-heading"><div><span className="section-kicker">CEFR NIVEAU</span><h2>{item}<small>{item==='A1'?'基础':item==='A2'?'进阶':item==='B1'?'中级':'高级'}</small></h2></div><span>{group.filter(t=>completed.includes(t.id)).length} / {group.length} 完成</span></div><div className="grammar-topic-grid">{group.map(t=><button className="grammar-topic-card panel" key={t.id} onClick={()=>select(t)}><span className="grammar-topic-category">{t.category}</span><span className="grammar-card-status">{completed.includes(t.id)?<><Icon name="check" size={13}/> 已完成</>:'开始学习 →'}</span><strong>{t.title}</strong><b>{t.titleZh}</b><p>{t.objective}</p><span className="grammar-card-bottom">5 个例句 <i/> 3 道练习</span></button>)}</div></section>})}
+  </>}
+ </div>
+}
