@@ -12,6 +12,7 @@ interface SystematicCoursePageProps {
   courseDescription: string
   estimatedTime: string
   onSwitchLevel: (level: 'A1' | 'A2' | 'B1' | 'B2') => void
+  initialLessonId?: string
 }
 
 function readCompletedLessons(storageKey: string, lessons: CourseLesson[]) {
@@ -25,8 +26,9 @@ function readCompletedLessons(storageKey: string, lessons: CourseLesson[]) {
   }
 }
 
-export function SystematicCoursePage({ level, lessons, progressStorageKey, courseTitle, courseDescription, estimatedTime, onSwitchLevel }: SystematicCoursePageProps) {
-  const [selectedLessonIndex, setSelectedLessonIndex] = useState<number | null>(null)
+export function SystematicCoursePage({ level, lessons, progressStorageKey, courseTitle, courseDescription, estimatedTime, onSwitchLevel, initialLessonId }: SystematicCoursePageProps) {
+  const initialIndex = initialLessonId ? lessons.findIndex(lesson => lesson.id === initialLessonId) : -1
+  const [selectedLessonIndex, setSelectedLessonIndex] = useState<number | null>(initialIndex >= 0 ? initialIndex : null)
   const [completedIds, setCompletedIds] = useState<string[]>(() => readCompletedLessons(progressStorageKey, lessons))
   const [checkedExerciseIds, setCheckedExerciseIds] = useState<string[]>([])
 

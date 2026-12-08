@@ -2,10 +2,11 @@ import { useState } from 'react'
 import type { CourseExercise } from '../types/course'
 import { GermanSpeechButton } from './GermanSpeechButton'
 import { Icon } from './Icon'
+import { recordMistake } from '../data/reviewStorage'
 
-interface CourseExerciseCardProps { exercise: CourseExercise; onChecked: (id: string, checked: boolean) => void; number: number }
+interface CourseExerciseCardProps { exercise: CourseExercise; onChecked: (id: string, checked: boolean) => void; number: number; sourceLesson: string; sourceModule?: string }
 
-export function CourseExerciseCard({ exercise, onChecked, number }: CourseExerciseCardProps) {
+export function CourseExerciseCard({ exercise, onChecked, number, sourceLesson, sourceModule = 'selbstlernen' }: CourseExerciseCardProps) {
   const [choice, setChoice] = useState<number | null>(null)
   const [fill, setFill] = useState('')
   const [textAnswer, setTextAnswer] = useState('')
@@ -27,6 +28,13 @@ export function CourseExerciseCard({ exercise, onChecked, number }: CourseExerci
     setCorrect(answerIsCorrect)
     setChecked(true)
     onChecked(exercise.id, true)
+    if (!answerIsCorrect) {
+      const userAnswer = exercise.type === 'multiple-choice' ? (choice === null ? '' : exercise.choices[choice])
+        : exercise.type === 'fill-blank' ? `${exercise.beforeBlank}${fill}${exercise.afterBlank}`
+          : exercise.type === 'sentence-order' ? ordered.map(id => exercise.tokens.find(token => token.id === id)?.text ?? '').join(' ')
+            : textAnswer
+      recordMistake({ sourceModule, sourceLesson, sourceExercise: exercise.id, question: exercise.prompt, userAnswer, correctAnswer: exercise.answerGerman, explanation: exercise.explanation })
+    }
   }
 
   const revealSolution = () => {

@@ -1,4 +1,5 @@
 import type { EverydayScenario, EverydayLevel, EverydayLevelContent, EverydayExercise, EverydayListening, RoleplayTurn } from '../types/everyday'
+import { expandedEverydayScenarios } from './everydayExpansion'
 
 const levelOrder: EverydayLevel[] = ['A1','A2','B1','B2']
 const vocabulary = {
@@ -107,7 +108,8 @@ function makeLevel(scenario:'einkaufen'|'arztbesuch',level:EverydayLevel):Everyd
  }
 }
 const makeScenario=(id:'einkaufen'|'arztbesuch',title:string,chineseTitle:string,summary:string,icon:string):EverydayScenario=>({id,title,chineseTitle,summary,icon,levels:Object.fromEntries(levelOrder.map(level=>[level,makeLevel(id,level)])) as Record<EverydayLevel,EverydayLevelContent>})
-export const everydayScenarios: EverydayScenario[] = [
+const originalEverydayScenarios: EverydayScenario[] = [
  makeScenario('einkaufen','Einkaufen','购物','在德国超市询问商品、价格、付款与换货。','shopping-bag'),
  makeScenario('arztbesuch','Arztbesuch','看医生','预约门诊、登记就诊并用德语描述一般不适。','heart')
 ]
+export const everydayScenarios: EverydayScenario[] = [...originalEverydayScenarios, ...expandedEverydayScenarios]

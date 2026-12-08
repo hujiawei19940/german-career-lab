@@ -15,4 +15,4 @@ export interface EverydayLevelContent {
  mistakes:{incorrect:string;correct:string;explanation:string}[]; listening:EverydayListening[]; exercises:EverydayExercise[]
  roleplay:{customerRole:string;staffRole:string;instructions:string;turns:RoleplayTurn[]}; speakingTask:string
 }
-export interface EverydayScenario { id:'einkaufen'|'arztbesuch'; title:string; chineseTitle:string; summary:string; icon:string; levels:Record<EverydayLevel,EverydayLevelContent> }
+export interface EverydayScenario { id:'einkaufen'|'arztbesuch'|'apotheke'|'behoerden'|'oepnv'|'wohnen'|'restaurant'|'bank'; title:string; chineseTitle:string; summary:string; icon:string; levels:Record<EverydayLevel,EverydayLevelContent> }

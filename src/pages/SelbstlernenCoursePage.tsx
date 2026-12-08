@@ -6,7 +6,9 @@ import { b2Lessons } from '../data/b2Course'
 import { SystematicCoursePage } from './SystematicCoursePage'
 
 export function SelbstlernenCoursePage() {
-  const [level, setLevel] = useState<'A1' | 'A2' | 'B1' | 'B2'>('A1')
+  const requestedLessonId = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('lesson') ?? undefined
+  const requestedLevel = (['A1','A2','B1','B2'].find(item => requestedLessonId?.startsWith(item.toLocaleLowerCase() + '-')) ?? 'A1') as 'A1' | 'A2' | 'B1' | 'B2'
+  const [level, setLevel] = useState<'A1' | 'A2' | 'B1' | 'B2'>(requestedLevel)
   const course = level === 'A1'
     ? { lessons: a1Lessons, title: 'Deutsch von Anfang an', description: '从问候、自我介绍开始，逐步掌握德语基础语法与日常表达。', time: '每课约 20–27 分钟' }
     : level === 'A2'
@@ -22,6 +24,7 @@ export function SelbstlernenCoursePage() {
     courseTitle={course.title}
     courseDescription={course.description}
     estimatedTime={course.time}
+    initialLessonId={requestedLessonId}
     onSwitchLevel={setLevel}
   />
 }

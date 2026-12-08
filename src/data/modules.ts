@@ -3,11 +3,11 @@ import type { ActivityItem, LearningModule } from '../types'
 export const modules: LearningModule[] = [
   { id: 'alltagsdeutsch', title: 'Alltagsdeutsch', subtitle: '德语日常', description: '在真实生活场景中自信表达。', icon: 'chat', color: 'blue', lessons: 24, progress: 68 },
   { id: 'selbstlernen', title: 'Selbstlernen', subtitle: '自主学习', description: '循序渐进，建立扎实的德语基础。', icon: 'book', color: 'violet', lessons: 30, progress: 42 },
-  { id: 'karriere-job', title: 'Karriere & Job', subtitle: '职业与工作', description: '掌握职场沟通与求职必备表达。', icon: 'briefcase', color: 'amber', lessons: 16, progress: 35 },
-  { id: 'vorstellungsgespraech', title: 'Vorstellungsgespräch', subtitle: '求职面试', description: '有条理地介绍自己，回答面试问题。', icon: 'users', color: 'rose', lessons: 12, progress: 20 },
-  { id: 'technisches-deutsch', title: 'Technisches Deutsch', subtitle: '技术德语', description: '用专业德语讨论流程、产品与技术。', icon: 'settings', color: 'teal', lessons: 20, progress: 55 },
-  { id: 'nachhaltigkeit', title: 'Nachhaltigkeit', subtitle: '可持续发展', description: '学习环境、能源与可持续生活主题。', icon: 'leaf', color: 'green', lessons: 14, progress: 30 },
-  { id: 'wiederholung', title: 'Wiederholung', subtitle: '复习巩固', description: '通过间隔复习巩固已学词汇与语法。', icon: 'repeat', color: 'slate', lessons: 10, progress: 76 },
+  { id: 'karriere-job', title: 'Karriere & Job', subtitle: '职业与工作', description: '读懂招聘广告，准备求职材料并联系 HR。', icon: 'briefcase', color: 'amber', lessons: 9, progress: 0 },
+  { id: 'vorstellungsgespraech', title: 'Vorstellungsgespräch', subtitle: '求职面试', description: '练习常见问题，组织回答并模拟真实面试。', icon: 'users', color: 'rose', lessons: 30, progress: 0 },
+  { id: 'technisches-deutsch', title: 'Technisches Deutsch', subtitle: '技术德语', description: '练习电动滑板车售后、诊断、维修和技术记录。', icon: 'settings', color: 'teal', lessons: 15, progress: 0 },
+  { id: 'nachhaltigkeit', title: 'Nachhaltigkeit', subtitle: '可持续发展', description: '用德语讨论气候、碳核算、生命周期评价与企业可持续发展。', icon: 'leaf', color: 'green', lessons: 15, progress: 0 },
+  { id: 'wiederholung', title: 'Wiederholung', subtitle: '个人复习中心', description: '集中管理个人词汇、错题和收藏，并用多种方式复习。', icon: 'repeat', color: 'slate', lessons: 3, progress: 0 },
 ]
 
 export const activities: ActivityItem[] = [
